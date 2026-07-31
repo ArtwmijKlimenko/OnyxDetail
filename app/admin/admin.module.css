@@ -1,0 +1,724 @@
+.adminPage {
+  --admin-bg: #0b0c0c;
+  --admin-panel: #111312;
+  --admin-line: rgba(242, 240, 233, 0.14);
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  min-height: 100svh;
+  background: var(--admin-bg);
+  color: var(--warm-white);
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding: 2rem 1.5rem 1.5rem;
+  border-right: 1px solid var(--admin-line);
+  background: #080909;
+}
+
+.brandLink,
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+}
+
+.wordmark {
+  gap: 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.wordmarkDivider {
+  width: 1px;
+  height: 1.05rem;
+  background: var(--lime);
+  transform: skewX(-18deg);
+}
+
+.ownerLabel {
+  margin: 0.8rem 0 0;
+  color: rgba(242, 240, 233, 0.32);
+  font-size: 0.56rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.sideNav {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: clamp(4rem, 11vh, 7rem);
+}
+
+.sideNav a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  align-items: center;
+  min-height: 3.4rem;
+  padding-inline: 0.75rem;
+  border-left: 1px solid transparent;
+  color: rgba(242, 240, 233, 0.38);
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.sideNav a span {
+  font-size: 0.53rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sideNav .activeNav {
+  border-left-color: var(--lime);
+  background: rgba(242, 240, 233, 0.04);
+  color: var(--warm-white);
+}
+
+.demoNotice {
+  margin-top: auto;
+  padding-block: 1.2rem;
+  border-block: 1px solid var(--admin-line);
+}
+
+.demoNotice > span,
+.workshopState {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(242, 240, 233, 0.72);
+  font-size: 0.58rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.demoNotice i,
+.workshopState > span,
+.sectionHeading > p span {
+  display: inline-block;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 3px rgba(200, 255, 46, 0.08);
+}
+
+.demoNotice p {
+  margin: 0.8rem 0 0;
+  color: rgba(242, 240, 233, 0.34);
+  font-size: 0.65rem;
+  line-height: 1.55;
+}
+
+.siteLink {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.35rem;
+  color: rgba(242, 240, 233, 0.45);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 160ms ease;
+}
+
+.workspace {
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.75rem;
+  padding-inline: clamp(1.25rem, 3vw, 3.5rem);
+  border-bottom: 1px solid var(--admin-line);
+  background: rgba(11, 12, 12, 0.9);
+  backdrop-filter: blur(18px);
+}
+
+.topbar > p {
+  margin: 0;
+  color: rgba(242, 240, 233, 0.42);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mobileBrand {
+  display: none;
+}
+
+.content {
+  width: min(100%, 112rem);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 5.5rem) clamp(1.25rem, 3vw, 3.5rem) 2rem;
+}
+
+.pageHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 0.45fr);
+  gap: 3rem;
+  align-items: end;
+}
+
+.eyebrow,
+.sectionIndex {
+  margin: 0;
+  color: rgba(242, 240, 233, 0.43);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.pageHeading h1 {
+  display: block;
+  max-width: none;
+  margin: 1.1rem 0 0;
+  font-size: clamp(3.8rem, 6.2vw, 7.2rem);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  line-height: 0.88;
+  animation: none;
+}
+
+.pageHeading h1 em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.pageHeading > p {
+  max-width: 29rem;
+  margin: 0;
+  color: rgba(242, 240, 233, 0.44);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(2.75rem, 5vw, 5rem);
+  border-block: 1px solid var(--admin-line);
+}
+
+.metric {
+  min-width: 0;
+  min-height: 10.5rem;
+  padding: 1.15rem clamp(1rem, 1.8vw, 1.8rem) 1.25rem;
+  border-right: 1px solid var(--admin-line);
+}
+
+.metric:first-child {
+  padding-left: 0;
+}
+
+.metric:last-child {
+  border-right: 0;
+}
+
+.metric > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.metric p,
+.metric small {
+  margin: 0;
+  color: rgba(242, 240, 233, 0.42);
+  font-size: 0.56rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.metric > div > span {
+  color: rgba(242, 240, 233, 0.24);
+  font-size: 0.52rem;
+}
+
+.metric strong {
+  display: block;
+  overflow: hidden;
+  margin-top: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 3.3vw, 4.1rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metric small {
+  display: block;
+  margin-top: 0.85rem;
+  color: rgba(242, 240, 233, 0.28);
+  letter-spacing: 0.07em;
+}
+
+.todaySection,
+.upcomingSection {
+  scroll-margin-top: 6rem;
+  margin-top: clamp(4rem, 7vw, 7rem);
+}
+
+.upcomingSection {
+  margin-top: clamp(4.5rem, 8vw, 8rem);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.6rem;
+}
+
+.sectionHeading h2 {
+  margin: 0.65rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 3.8vw, 4.4rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.sectionHeading > p {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  color: rgba(242, 240, 233, 0.4);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ledger {
+  border-top: 1px solid var(--admin-line);
+}
+
+.ledgerHead,
+.bookingRow {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 0.62fr) minmax(10rem, 1.12fr) minmax(11rem, 1.25fr) minmax(11rem, 1.35fr) minmax(9.5rem, 0.95fr);
+  gap: clamp(0.8rem, 1.6vw, 1.8rem);
+  align-items: center;
+}
+
+.ledgerHead {
+  min-height: 3rem;
+  color: rgba(242, 240, 233, 0.3);
+  font-size: 0.52rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.bookingList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bookingRow {
+  position: relative;
+  min-height: 5.5rem;
+  border-top: 1px solid var(--admin-line);
+  transition: background-color 160ms ease;
+}
+
+.bookingRow:last-child {
+  border-bottom: 1px solid var(--admin-line);
+}
+
+.bookingRow::before {
+  position: absolute;
+  inset: 0 auto 0 -0.75rem;
+  width: 1px;
+  background: var(--lime);
+  content: "";
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.bookingTime,
+.bookingPrimary,
+.bookingCell {
+  min-width: 0;
+}
+
+.bookingTime {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bookingTime span,
+.bookingPrimary span {
+  color: rgba(242, 240, 233, 0.35);
+  font-size: 0.56rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.bookingTime strong {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.bookingPrimary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bookingPrimary strong {
+  overflow: hidden;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bookingCell {
+  overflow: hidden;
+  color: rgba(242, 240, 233, 0.64);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusControl {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.statusDot {
+  flex: 0 0 auto;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: rgba(242, 240, 233, 0.35);
+}
+
+.statusControl[data-status="In progress"] .statusDot {
+  background: var(--lime);
+  box-shadow: 0 0 0 3px rgba(200, 255, 46, 0.08);
+}
+
+.statusControl[data-status="Confirmed"] .statusDot {
+  background: rgba(242, 240, 233, 0.82);
+}
+
+.statusControl[data-status="Done"] .statusDot {
+  background: rgba(167, 171, 166, 0.7);
+}
+
+.statusControl[data-status="Cancelled"] .statusDot {
+  background: #9a665c;
+}
+
+.statusControl select {
+  width: min(100%, 8.3rem);
+  padding: 0.5rem 1.4rem 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: rgba(242, 240, 233, 0.66);
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.statusControl select:focus-visible {
+  border-bottom-color: var(--lime);
+  color: var(--warm-white);
+}
+
+.statusControl option {
+  background: var(--admin-panel);
+  color: var(--warm-white);
+}
+
+.adminFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--admin-line);
+  color: rgba(242, 240, 233, 0.28);
+  font-size: 0.52rem;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.adminFooter p {
+  max-width: 42rem;
+  margin: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sideNav a:hover,
+  .siteLink:hover {
+    color: var(--warm-white);
+  }
+
+  .bookingRow:hover {
+    background: rgba(242, 240, 233, 0.025);
+  }
+
+  .bookingRow:hover::before {
+    opacity: 1;
+  }
+
+  .statusControl select:hover {
+    border-bottom-color: rgba(242, 240, 233, 0.32);
+    color: var(--warm-white);
+  }
+}
+
+@media (max-width: 1060px) {
+  .adminPage {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding-inline: 1.1rem;
+  }
+
+  .pageHeading {
+    grid-template-columns: 1fr;
+  }
+
+  .pageHeading > p {
+    max-width: 36rem;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric:nth-child(2) {
+    border-right: 0;
+  }
+
+  .metric:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--admin-line);
+  }
+
+  .ledger {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .ledgerHead,
+  .bookingRow {
+    min-width: 52rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .adminPage {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    height: 4.5rem;
+    padding-inline: 1rem;
+  }
+
+  .topbar > p {
+    display: none;
+  }
+
+  .mobileBrand {
+    display: block;
+  }
+
+  .workshopState {
+    font-size: 0.5rem;
+  }
+
+  .content {
+    padding: 2.6rem 1rem 1.5rem;
+  }
+
+  .pageHeading h1 {
+    font-size: clamp(3.6rem, 16vw, 5rem);
+  }
+
+  .pageHeading > p {
+    font-size: 0.76rem;
+  }
+
+  .metrics {
+    margin-top: 2.8rem;
+  }
+
+  .metric {
+    min-height: 8.7rem;
+    padding: 1rem;
+  }
+
+  .metric:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .metric strong {
+    margin-top: 1.2rem;
+    font-size: clamp(1.85rem, 9vw, 2.8rem);
+  }
+
+  .metric small {
+    font-size: 0.48rem;
+  }
+
+  .todaySection,
+  .upcomingSection {
+    margin-top: 4rem;
+  }
+
+  .sectionHeading {
+    align-items: flex-end;
+  }
+
+  .sectionHeading h2 {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+
+  .sectionHeading > p {
+    max-width: 7.5rem;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .ledger {
+    overflow: visible;
+  }
+
+  .ledgerHead {
+    display: none;
+  }
+
+  .bookingRow {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr) auto;
+    gap: 0.7rem 1rem;
+    min-width: 0;
+    min-height: 0;
+    padding: 1rem 0;
+  }
+
+  .bookingTime {
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+
+  .bookingPrimary {
+    grid-column: 2 / 4;
+  }
+
+  .bookingPrimary strong {
+    font-size: 1.04rem;
+  }
+
+  .bookingCell {
+    grid-column: 2;
+    overflow: visible;
+    font-size: 0.65rem;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  .bookingCell + .bookingCell {
+    color: rgba(242, 240, 233, 0.42);
+  }
+
+  .statusControl {
+    grid-column: 3;
+    grid-row: 2 / 4;
+    align-self: end;
+    justify-self: end;
+    gap: 0.45rem;
+  }
+
+  .statusControl select {
+    width: 6.9rem;
+    padding-right: 0.25rem;
+    font-size: 0.56rem;
+  }
+
+  .adminFooter {
+    display: block;
+    margin-top: 4rem;
+  }
+
+  .adminFooter p + p {
+    margin-top: 0.7rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .workshopState {
+    max-width: 8.5rem;
+    justify-content: flex-end;
+    line-height: 1.4;
+    text-align: right;
+  }
+
+  .metric > div > span {
+    display: none;
+  }
+
+  .metric > div {
+    justify-content: flex-start;
+  }
+
+  .sectionHeading > p {
+    display: none;
+  }
+
+  .bookingRow {
+    grid-template-columns: 3.65rem minmax(0, 1fr) auto;
+    gap-inline: 0.75rem;
+  }
+
+  .statusControl select {
+    width: 6.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sideNav a,
+  .siteLink,
+  .bookingRow,
+  .bookingRow::before,
+  .statusControl select {
+    transition-duration: 1ms;
+  }
+}
